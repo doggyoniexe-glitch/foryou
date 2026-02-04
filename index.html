@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ง้อเมย์ 💖</title>
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#e0c3ff);
+  overflow:hidden;
+}
+
+/* กล่องหน้า */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:1s ease;
+}
+
+.card{
+  background:#fff;
+  width:90%;
+  max-width:380px;
+  padding:26px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(255,105,180,.3);
+}
+
+/* หน้าแรก */
+#page1{
+  transform:translateX(0);
+  filter:blur(0);
+}
+
+/* หน้าสอง */
+#page2{
+  transform:translateX(100%);
+  filter:blur(10px);
+}
+
+/* สถานะเปลี่ยนหน้า */
+.slide-out{
+  transform:translateX(-100%);
+  filter:blur(12px);
+}
+
+.slide-in{
+  transform:translateX(0)!important;
+  filter:blur(0)!important;
+}
+
+h1{color:#ff4f8b;margin-bottom:8px}
+p{color:#444;font-size:15px}
+
+/* ปุ่ม */
+.buttons{
+  margin-top:20px;
+  position:relative;
+  height:60px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:12px 22px;
+  font-size:15px;
+  cursor:pointer;
+  position:absolute;
+  transition:.3s ease;
+}
+
+#yesBtn{
+  background:#ff6fa1;
+  color:#fff;
+  left:20%;
+}
+
+#noBtn{
+  background:#eee;
+  color:#555;
+  left:55%;
+}
+
+/* ปุ่มลอยข้างหลัง */
+.floating-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.floating{
+  position:absolute;
+  background:#fff;
+  color:#ff6f91;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:13px;
+  animation:floatUp linear infinite;
+  white-space:nowrap;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh);opacity:0}
+  10%{opacity:1}
+  to{transform:translateY(-120px);opacity:0}
+}
+
+/* หัวใจ */
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:heartUp 4s linear forwards;
+}
+
+@keyframes heartUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="floating-bg" id="bg"></div>
+
+<!-- หน้าแรก -->
+<div class="page" id="page1">
+  <div class="card">
+    <h1>เมย์ 💗</h1>
+    <p>กดตกลงเถอะน้าอ้วน<br>เค้ารักเธอที่สุดเลยนะ</p>
+
+    <div class="buttons">
+      <button id="yesBtn">ตกลง 💖</button>
+      <button id="noBtn">ไม่ตกลง 😅</button>
+    </div>
+  </div>
+</div>
+
+<!-- หน้าสอง -->
+<div class="page" id="page2">
+  <div class="card">
+    <h1>ขอบคุณนะเมย์ 💕</h1>
+    <p>เค้าสัญญาว่าจะดูแลเมย์ให้ดีที่สุด<br>รักเมย์ที่สุดเลยนะ</p>
+  </div>
+</div>
+
+<script>
+/* เล่นเพลง */
+document.body.addEventListener("click",()=>{
+  bgm.play().catch(()=>{});
+},{once:true});
+
+/* ปุ่มลอย */
+const texts=[
+  "กดตกลงเถอะน้าอ้วน 💖",
+  "รักเมย์ที่สุด",
+  "ตกลงเถอะ 🥺",
+  "Yes!",
+  "เค้ารักเธอ"
+];
+
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="floating";
+  e.innerText=texts[Math.floor(Math.random()*texts.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=8+Math.random()*6+"s";
+  bg.appendChild(e);
+  setTimeout(()=>e.remove(),14000);
+},500);
+
+/* ปุ่มไม่ตกลงวิ่งหนี */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  const x=Math.random()*70;
+  const y=Math.random()*20;
+  noBtn.style.left=x+"%";
+  noBtn.style.top=y+"px";
+});
+
+/* ตกลง -> สไลด์ + เบลอ */
+yesBtn.onclick=()=>{
+  page1.classList.add("slide-out");
+  page2.classList.add("slide-in");
+
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+};
+</script>
+
+</body>
+</html>
