@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ขอโทษนะ</title>
+<meta name="claude:search" content="จดหมายขอโทษแฟนแบบจริงจัง มีหน้าแรกเป็นข้อความขอโทษ แล้วกดเข้าไปอ่านคำสัญญา มีปุ่มหายงอนกับปุ่มยังงอนอยู่ที่กดไม่โดน มีเพลงเปิดเอง ปุ่มเปิดปิดเพลง สีขาวชมพูโมเดิร์น ฟอนต์ Prompt">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --card:#fff5f9; --ink:#2b1a22; --soft:#86666f; --red:#d42f74; --butter:#ffe3ef; --line:#f6d2e2;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Prompt","Noto Sans Thai",sans-serif;font-weight:300;line-height:1.75;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:2.3rem;line-height:1.3;text-align:center;margin:12px 0 6px;font-weight:600;color:var(--red)}
+h2{font-size:1.15rem;margin:0 0 10px;font-weight:500}
+.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(212,47,116,.35)}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 10px rgba(212,47,116,.3)}
+.btn:focus-visible,#music:focus-visible,.promises button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* หน้าแรก */
+#intro{min-height:calc(100dvh - 120px);display:flex;flex-direction:column;justify-content:center}
+#intro .to{font-size:1.5rem;font-weight:500;color:var(--red);margin:0 0 20px}
+#intro .letter p{font-size:1.08rem;font-weight:400;line-height:1.95;margin:0 0 16px}
+#intro .sign{text-align:right;color:var(--soft);margin:8px 0 32px}
+#intro .go{align-self:center}
+#intro .hint{text-align:center;color:var(--soft);font-size:.9rem;margin:14px 0 0}
+
+/* หน้าหลัก */
+#page{display:none}
+body.entered #intro{display:none}
+body.entered #page{display:block}
+.face{font-size:76px;line-height:1;text-align:center;margin:8px 0 0;transition:transform .3s}
+.face.happy{transform:scale(1.15) rotate(-6deg)}
+.sub{text-align:center;color:var(--soft);margin:0 0 28px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 0 28px}
+.msg p{margin:0 0 12px}.msg p:last-child{margin:0}
+.promises{display:grid;gap:10px;margin:0 0 36px}
+.promises button{font:inherit;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;cursor:pointer;width:100%}
+.promises .t{display:block;font-weight:500}
+.promises .d{display:none;color:var(--soft);margin-top:4px}
+.promises button[aria-expanded="true"]{border-color:var(--red);background:var(--butter)}
+.promises button[aria-expanded="true"] .d{display:block}
+.reply{margin:0 0 40px}
+.reply p{color:var(--soft);margin:0 0 12px}
+textarea{display:block;width:100%;min-height:120px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;margin:0 0 12px}
+.reply .btn{font-size:1rem;padding:12px 24px}
+#status{min-height:1.6em;margin:12px 0 0;color:var(--red)}
+.ask{text-align:center}
+.ask h2{font-size:1.4rem}
+.arena{position:relative;height:150px;margin-top:12px}
+#cheer{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+#cheer:active{transform:translateX(-50%) translateY(2px)}
+#no{background:#fff;color:var(--soft);border:1px solid var(--line);box-shadow:none;font-weight:400;position:absolute;left:50%;top:80px;transform:translateX(-50%);transition:left .18s,top .18s,font-size .18s}
+@media (prefers-reduced-motion:reduce){#no{transition:none}}
+.ask p{color:var(--soft);margin:0 0 18px}
+.final{display:none;text-align:center;background:var(--card);border:1px solid var(--red);border-radius:20px;padding:24px 22px}
+.final.show{display:block}
+.final .big{font-size:3rem;line-height:1.2}
+.final p{margin:0}
+#music{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:6;font:inherit;font-weight:400;font-size:.9rem;color:var(--red);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(212,47,116,.15)}
+body.entered #music{display:block}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.hearts span{position:absolute;top:-40px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}.face{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="intro">
+    <p class="to">ถึง <span class="nm"></span></p>
+    <div class="letter">
+      <p>เค้าขอโทษจริงๆ นะ ที่เมื่อวานเค้าเงียบไป ปล่อยให้เธอรู้สึกโดดเดี่ยวในวันที่เธอเหนื่อยและต้องการใครสักคนอยู่ข้างๆ</p>
+      <p>เค้าไม่ได้อยากให้เป็นแบบนั้น และไม่เคยอยากให้เธอรู้สึกว่าเค้าไม่แคร์ เค้าเลยตั้งใจทำหน้านี้ขึ้นมา เพื่อบอกสิ่งที่อยากพูดให้ครบ</p>
+      <p>ไม่ต้องรีบตอบนะ อ่านตอนที่เธอสะดวกก็พอ</p>
+    </div>
+    <p class="sign">จากเค้า</p>
+    <button class="btn go" id="enter">เปิดอ่านต่อ</button>
+    <p class="hint">เมื่อกดแล้วจะมีเพลงเบาๆ เปิดให้ ปิดได้ที่มุมขวาบน</p>
+  </section>
+
+  <div id="page">
+    <p class="face" id="face" aria-hidden="true">🥺</p>
+    <h1>ขอโทษนะ <span class="nm"></span></h1>
+    <p class="sub">ไม่ต้องรีบตอบนะ อ่านหนังสือก่อนได้เลย</p>
+
+    <section class="msg">
+      <p>เรื่องเมื่อวาน เค้าเงียบไปจนเธอรู้สึกโดดเดี่ยว เค้าไม่ได้ไม่แคร์เลยนะ แค่เห็นว่าเธอเหนื่อย เลยกลัวว่าถ้าเข้าไปกวนจะยิ่งทำให้เธออึดอัด</p>
+      <p>แต่เค้าเข้าใจแล้วว่าการเงียบไปเฉยๆ ทำให้เธอรู้สึกเหมือนอยู่คนเดียว และที่เธอบอกว่าไม่ชอบเวลาเค้าทำหน้าใส่ ทั้งที่อารมณ์ยังไม่ลง เค้าฟังแล้วและจะปรับให้ดีขึ้น</p>
+      <p>และอีกเรื่องที่เธอบอก ว่าบางทีเหมือนต้องคุยกันใหม่ทุกครั้ง ทั้งที่เราเข้าใจกันแล้ว เค้าเข้าใจนะว่ามันเหนื่อย ต่อไปถ้าเราคุยจบแล้ว เค้าจะไม่รื้อกลับมาถามซ้ำ</p>
+      <p>เค้าขอโทษนะที่ทำให้เธอรู้สึกแย่</p>
+    </section>
+
+    <h2>สิ่งที่เค้าสัญญา (กดดูได้)</h2>
+    <div class="promises" id="promises"></div>
+
+    <section class="ask" id="ask">
+      <h2>หายงอนเค้าได้ยัง?</h2>
+      <p>ไม่ต้องรีบตอบนะ เอาตอนที่พร้อม</p>
+      <div class="arena" id="arena">
+        <button class="btn" id="cheer">หายงอนแล้ว 💗</button>
+        <button class="btn" id="no">ยังงอนอยู่</button>
+      </div>
+    </section>
+
+    <section class="final" id="final" aria-live="polite">
+      <div class="big">💗</div>
+      <h2>สู้ๆ นะ</h2>
+      <p id="end"></p>
+    </section>
+  </div>
+</main>
+<button id="music" aria-pressed="false">🎵 เปิดเพลง</button>
+<div class="hearts" id="hearts"></div>
+
+<script>
+/* แก้ข้อความตรงนี้ได้เลย */
+var NAME = "ที่รัก";
+var MUSIC_SRC = "music.mp4";   /* ไฟล์เพลง ถ้าเล่นไม่ได้หรือเว้นว่างไว้ จะใช้เพลงบรรเลงที่สร้างสดในหน้าเว็บแทน */
+var PROMISES = [
+  ["ถ้าเธอหงุดหงิด เค้าจะให้เวลา", "ไม่ทำหน้าใส่ ไม่เถียงกลับ รอให้เธออารมณ์ลงก่อนค่อยคุยกัน"],
+  ["ถ้าเค้าจะเงียบ เค้าจะบอกก่อน", "ส่งสั้นๆ ว่า เค้าอยู่ตรงนี้นะ เธอจะได้ไม่ต้องรู้สึกว่าอยู่คนเดียว"],
+  ["ช่วงสอบ เค้าจะไม่กวนเวลาอ่านหนังสือ", "เธอว่างเมื่อไหร่ค่อยตอบ เค้ารอได้เสมอ"],
+  ["คุยกันจบแล้ว เค้าจะไม่วนกลับมาเรื่องเดิม", "ถ้าเราเข้าใจกันแล้ว เค้าจะไม่รื้อมาถามซ้ำ ไม่ให้เธอต้องเริ่มคุยใหม่ทุกครั้ง"],
+  ["เรื่องนัดเจอ เค้าจะรอให้เธอบอกวันที่ว่าง", "ไม่เร่ง ไม่ถามซ้ำๆ เธอสะดวกวันไหนบอกเค้าได้เลย"]
+];
+var END = "อ่านหนังสือให้เต็มที่นะ เหนื่อยก็พัก เค้าเชียร์อยู่ตรงนี้ เสร็จสอบเมื่อไหร่ค่อยไปกินของอร่อยกัน";
+
+var $ = function(id){ return document.getElementById(id); };
+Array.prototype.forEach.call(document.querySelectorAll(".nm"), function(e){ e.textContent = NAME; });
+$("end").textContent = END;
+
+/* คำสัญญา */
+PROMISES.forEach(function(p){
+  var b = document.createElement("button");
+  b.setAttribute("aria-expanded","false");
+  b.innerHTML = '<span class="t"></span><span class="d"></span>';
+  b.querySelector(".t").textContent = "💌 " + p[0];
+  b.querySelector(".d").textContent = p[1];
+  b.onclick = function(){ b.setAttribute("aria-expanded", b.getAttribute("aria-expanded")==="true"?"false":"true"); };
+  $("promises").appendChild(b);
+});
+
+/* เพลง */
+var ac, master, timer, step = 0, nextT = 0, on = false, el;
+var CH = [[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,261.63,349.23,440],[196,246.94,293.66,392]];
+var PAT = [0,1,2,3,2,1,2,3];
+function note(f,t,d,g){
+  var o = ac.createOscillator(), e = ac.createGain();
+  o.type = "triangle"; o.frequency.value = f;
+  e.gain.setValueAtTime(0,t); e.gain.linearRampToValueAtTime(g,t+.02); e.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(e); e.connect(master); o.start(t); o.stop(t+d+.05);
+}
+function sched(){
+  while(nextT < ac.currentTime + .6){
+    var c = CH[Math.floor(step/8)%4], i = step%8;
+    note(c[PAT[i]], nextT, 1.3, .09);
+    if(i===0) note(c[0]/2, nextT, 2.6, .12);
+    step++; nextT += .42;
+  }
+}
+function setMusic(v){
+  var b = $("music");
+  on = v;
+  b.setAttribute("aria-pressed", v);
+  b.textContent = v ? "🎵 ปิดเพลง" : "🎵 เปิดเพลง";
+  if(MUSIC_SRC){
+    if(!el){ el = new Audio(MUSIC_SRC); el.loop = true; el.onerror = function(){ MUSIC_SRC = ""; el = null; setMusic(true); }; }
+    if(v){ el.play().catch(function(){ on = false; b.textContent = "🎵 เปิดเพลง"; b.setAttribute("aria-pressed","false"); }); }
+    else el.pause();
+    return;
+  }
+  if(v){
+    if(!ac){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC){ b.textContent = "🎵 เครื่องนี้เล่นเสียงไม่ได้"; on = false; return; }
+      ac = new AC(); master = ac.createGain(); master.gain.value = .8;
+      var d = ac.createDelay(), fb = ac.createGain();
+      d.delayTime.value = .32; fb.gain.value = .35;
+      master.connect(ac.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(ac.destination);
+    }
+    ac.resume(); nextT = ac.currentTime + .1;
+    timer = setInterval(sched, 200);
+  } else {
+    clearInterval(timer); if(ac) ac.suspend();
+  }
+}
+$("music").onclick = function(){ setMusic(!on); };
+
+/* เข้าหน้าหลัก + เปิดเพลงอัตโนมัติ */
+$("enter").onclick = function(){
+  document.body.classList.add("entered");
+  window.scrollTo(0,0);
+  if(!on) setMusic(true);
+};
+
+/* ช่องตอบกลับ: ส่งต่อไปที่แชทด้วยการแชร์ หรือคัดลอกข้อความ */
+function say(m){ $("status").textContent = m; }
+function thanks(m){ say(m || "ขอบคุณที่บอกนะ เค้าจะตั้งใจฟังและปรับให้ดีขึ้น"); }
+function manual(){ var t = $("ta"); t.focus(); t.select(); say("กดค้างที่ข้อความ เลือกคัดลอก แล้วไปวางในแชทส่งให้เค้านะ"); }
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ thanks("คัดลอกข้อความแล้ว ไปวางในแชทส่งให้เค้าได้เลยนะ"); }, manual);
+  } else manual();
+}
+function unusedSend(){
+  var text = $("ta").value.trim();
+  if(!text){ say("พิมพ์อะไรสักหน่อยก่อนนะ"); return; }
+  if(navigator.share){
+    navigator.share({text:text}).then(function(){ thanks(); }).catch(function(e){
+      if(e && e.name === "AbortError") return;
+      copyText(text);
+    });
+  } else copyText(text);
+};
+
+/* ปุ่มยังงอนอยู่ที่กดไม่โดน */
+var no = $("no"), arena = $("arena"), tries = 0;
+var WORDS = ["ยังงอนอยู่","เอ๊ะ กดไม่โดน","ลองอีกทีสิ","จริงๆ นะ","ใกล้แล้วๆ","อีกนิดเดียว"];
+function dodge(e){
+  if(e && e.preventDefault) e.preventDefault();
+  tries++;
+  if(tries >= 6){
+    no.textContent = "ก็ได้ หายงอนก็ได้ 😤💗";
+    no.style.left = "50%"; no.style.top = "80px"; no.style.fontSize = "1.05rem";
+    no.onpointerenter = null; no.onclick = null;
+    setTimeout(function(){ no.onclick = function(){ $("cheer").click(); }; }, 500);
+    return;
+  }
+  var w = arena.clientWidth, x = 80 + Math.random()*Math.max(1, w-160), y = Math.random()*100;
+  no.style.left = x + "px"; no.style.top = y + "px";
+  no.style.fontSize = Math.max(.7, 1.05 - tries*.06) + "rem";
+  no.textContent = WORDS[tries] || WORDS[0];
+}
+no.onpointerenter = dodge; no.onclick = dodge;
+
+/* กำลังใจ */
+$("cheer").onclick = function(){
+  $("ask").style.display = "none";
+  $("final").classList.add("show");
+  var f = $("face"); f.textContent = "🥰"; f.classList.add("happy");
+  var h = $("hearts"), em = ["💗","💖","💕","🌸","✨"];
+  for(var i=0;i<36;i++){
+    var s = document.createElement("span");
+    s.textContent = em[i%em.length];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = (18+Math.random()*22) + "px";
+    s.style.animationDuration = (3+Math.random()*3) + "s";
+    s.style.animationDelay = (Math.random()*1.5) + "s";
+    h.appendChild(s);
+  }
+  setTimeout(function(){h.innerHTML="";},8000);
+};
+</script>
+</body>
+</html>
